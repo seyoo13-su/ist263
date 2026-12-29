@@ -5,11 +5,13 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1em;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 a { color: #245B60; }
 h1, h2, h3 { color: #873D50; }
 h1, h2 {
     font-family: "Pixelify Sans", sans-serif;
+    line-height: 1.2;
 }
 h1 { font-size: 2.5em; }
 h2 { font-size: 1.8em; }
@@ -46,8 +48,8 @@ section { margin-bottom: 35px; }
 .section-label { color: #245B60; font-weight: bold; }
 .intro-text { font-size: 1.1em; }
 
-
 .art-gallery {
+    margin-bottom: 35px;
     background-color: white;
     padding: 15px;
     box-sizing: border-box;
@@ -64,7 +66,6 @@ section { margin-bottom: 35px; }
     margin: 0 auto;
 }
 
-
 .row1, .row2 {
     display: flex;
     flex-wrap: wrap;
@@ -74,14 +75,15 @@ section { margin-bottom: 35px; }
     border-radius: 20px;
 }
 .row1 { background-color: #B7DED2; }
-.row2 { background-color: #F7C297; }
+.row2 { background-color: #F7C297; align-items: center; }
 .column { flex: 1; min-width: 0; padding: 15px; }
-.portrait-placeholder {
-    background-color: #FFF5DB;
-    border: 1px solid #873D50;
-    min-height: 320px;
-    text-align: center;
+.contact-link {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
 }
+.contact-link img { width: 48px; height: auto; }
 .section-heading { text-align: center; }
 
 /* Practice and Process */
@@ -99,47 +101,18 @@ section { margin-bottom: 35px; }
 /* The pencil study is square, so it needs less width than the two portraits. */
 .process-row .process-study { width: 26%; }
 
-.skill-block { margin-top: 25px; }
 table { width: 100%; border-collapse: collapse; }
 caption { text-align: left; padding-bottom: 12px; }
 th, td { border: 1px solid #873D50; padding: 10px; }
 th { background-color: #F6A6B2; text-align: left; }
 td { background-color: #FFF5DB; }
 
-
-.form-row { display: flex; flex-wrap: wrap; }
-.form-row .column { padding: 0 10px 0 0; }
-label { display: block; }
-input, textarea {
-    box-sizing: border-box;
-    display: block;
-    width: 100%;
-    padding: 10px;
-    margin-top: 6px;
-    margin-bottom: 16px;
-    border: 1px solid #873D50;
-    border-radius: 6px;
-    font: inherit;
-    background-color: #FFF5DB;
-}
-button {
-    padding: 10px 20px;
-    background-color: #245B60;
-    color: white;
-    border: 0;
-    border-radius: 6px;
-    font: inherit;
-}
-.form-note { font-size: 0.9em; }
-
-
 .copyright { float: left; margin-right: 20px; }
 .motto { text-align: right; }
 .clear { clear: both; }
 
-
 .skip-link { display: block; margin-bottom: 12px; }
-a:focus, input:focus, textarea:focus { outline: 2px solid #873D50; }
+a:focus { outline: 3px solid #873D50; outline-offset: 3px; }
 
 .bio-banner {
     display: block;
@@ -161,16 +134,14 @@ a:focus, input:focus, textarea:focus { outline: 2px solid #873D50; }
     nav span { display: none; }
     .row1, .row2 { display: block; padding: 15px; }
     .column { padding: 10px; }
+    .contact-link { justify-content: flex-start; }
     .process-row { flex-direction: column; gap: 15px; }
     .process-row a, .process-row .process-study { width: 100%; max-width: 480px; }
-    .form-row { display: block; }
     h1 { font-size: 2em; }
     h2 { font-size: 1.5em; }
     .copyright { float: none; }
     .motto { text-align: left; }
-}
-
-@media only screen and (max-width: 800px) {
+    th, td { padding: 6px; }
     .art-gallery {
         width: 90%;
         max-width: 360px;
@@ -196,4 +167,8 @@ a:focus, input:focus, textarea:focus { outline: 2px solid #873D50; }
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animated-heading { animation: none; }
 }
