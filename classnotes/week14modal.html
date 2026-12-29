@@ -5,6 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 14 Modal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
     <style>
         .container {width: 800px; margin: 0 auto;}
@@ -14,12 +17,45 @@
             padding: 5px;
         }
         /* write CSS to position our subscribe form and hide it when the page loads here */
+        #mymodal {
+            padding: 1.5em;
+            background-color:papayawhip;
+            border: 5px solid peachpuff;
+            width: 400px;
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-left: -100px;
 
+        }
+        #closing {
+            text-align: right;
+
+        }
+        .sourgummyuniquifier {
+        font-family: "Sour Gummy", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: <weight>;
+        font-style: normal;
+        font-variation-settings:
+        "width" 100;
+        }
+
+        h1, h2, h3 {
+            font-family: ;
+        }
     </style>
     <script>
         /* add code to open and close our subscribe form */
-
+    function opendal (){
+        document.getElementById('mymodal').style.display='block';
+    }
+    function closedal (){
+        document.getElementById('mymodal').style.display='none';
+    }
     </script>
+
 </head>
 <body>
     <div class="container">
@@ -33,9 +69,20 @@
         
         <p>Muffin pastry cupcake cheesecake icing lollipop. Jelly beans tootsie roll tootsie roll toffee gummi bears chocolate bar. Tart cake donut fruitcake oat cake sesame snaps jelly cookie icing. Jelly liquorice pudding biscuit cookie sweet roll tootsie roll dessert lollipop.</p>
 
-        <p><a class="button">Subscribe to Our Newsletter</a></p>
+        <p><a class="button" onclick="opendal()">Subscribe to Our Newsletter</a></p>
 
         <!-- make a subscribe form here -->
+         <div id="mymodal">
+            <p id="closing" onclick="closedal()"> X </p>
+            <h2> Subscribe to our Newsletter! </h2>
+            <form>
+                <label> Your Email </label> <br>
+                <input type="text" id="email" name="email"> <br>
+
+                <input type="submit" value="Subscribe">
+            </form>
+
+         </div>
 
     </div>
 </body>
